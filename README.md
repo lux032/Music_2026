@@ -1,6 +1,6 @@
 # lux032 · 2026 年度音乐回顾 (Year in Music)
 
-**在线访问**：[https://lux032.github.io/Music_2026/](https://lux032.github.io/Music_2026/)（直达：[03 初回限定盤](https://lux032.github.io/Music_2026/#/obi) · [05 墨流し流体声景池](https://lux032.github.io/Music_2026/#/suminagashi) · [06 流媒体舞台](https://lux032.github.io/Music_2026/#/stage)）
+**在线访问**：[https://032.im/Music_2026/](https://032.im/Music_2026/)（直达：[03 初回限定盤](https://032.im/Music_2026/#/obi) · [05 墨流し流体声景池](https://032.im/Music_2026/#/suminagashi) · [06 流媒体舞台](https://032.im/Music_2026/#/stage)）
 
 基于 `listenbrainz.org/user/lux032/` 2026 全年 **10,987 条**真实收听记录（`2026.01.01 02:25` – `2026.12.26 01:16` UTC+8，含 64 张实拍 Cover Art Archive 专辑封面）打造的静态年度音乐回顾应用，完整实现**三大独立视觉世界**并针对桌面端与手机端（`390×844`）深度适配，可直接一键部署至 GitHub Pages。
 
