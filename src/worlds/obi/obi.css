@@ -1,0 +1,1639 @@
+/* Edition 03: 初回限定盤 · CD Obi & Liner-Note Sleeve */
+
+.obi-shell {
+  --obi-paper: #f4f1ea;
+  --obi-paper-alt: #ece7dc;
+  --obi-paper-card: #faf8f3;
+  --obi-cobalt: #1837a8;
+  --obi-cobalt-deep: #10277d;
+  --obi-cobalt-tint: rgba(24, 55, 168, 0.08);
+  --obi-cobalt-border: rgba(24, 55, 168, 0.28);
+  --obi-vermilion: #b9261c;
+  --obi-vermilion-tint: rgba(185, 38, 28, 0.09);
+  --obi-ink: #14161d;
+  --obi-ink-muted: #57544c;
+  --obi-rule: rgba(20, 22, 29, 0.14);
+  --obi-rule-strong: rgba(20, 22, 29, 0.78);
+  --obi-font-serif: 'Shippori Mincho', 'Noto Serif SC', Georgia, serif;
+  --obi-font-sans: 'Zen Kaku Gothic New', 'Noto Sans SC', -apple-system, sans-serif;
+  --obi-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  min-height: 100dvh;
+  background-color: var(--obi-paper);
+  background-image:
+    radial-gradient(rgba(20, 22, 29, 0.03) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(236, 231, 220, 0.18) 100%);
+  background-size: 18px 18px, 100% 100%;
+  color: var(--obi-ink);
+  font-family: var(--obi-font-sans);
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  overflow-x: clip;
+}
+
+.obi-shell * {
+  box-sizing: border-box;
+}
+
+.obi-serif {
+  font-family: var(--obi-font-serif);
+}
+
+.obi-mono {
+  font-family: var(--obi-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===========================
+   DESKTOP LEFT COBALT OBI SPINE
+   =========================== */
+.obi-spine {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: linear-gradient(180deg, var(--obi-cobalt) 0%, var(--obi-cobalt-deep) 100%);
+  color: #f4f1ea;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 18px 16px;
+  border-right: 1px solid rgba(10, 22, 74, 0.45);
+  box-shadow: inset -10px 0 18px rgba(8, 18, 62, 0.22);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 241, 234, 0.28) transparent;
+  z-index: 30;
+}
+
+.obi-spine-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.obi-spine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.obi-edition-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--obi-vermilion);
+  color: #fffaf5;
+  font-family: var(--obi-font-serif);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  line-height: 1.1;
+}
+
+.obi-catno {
+  font-family: var(--obi-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(244, 241, 234, 0.84);
+}
+
+.obi-vertical-block {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 10px 4px 12px;
+  border-top: 1px solid rgba(244, 241, 234, 0.22);
+  border-bottom: 1px solid rgba(244, 241, 234, 0.22);
+  min-height: 196px;
+}
+
+.obi-vertical-text {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.obi-vertical-main {
+  writing-mode: vertical-rl;
+  font-family: var(--obi-font-serif);
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
+  color: #ffffff;
+  margin: 0;
+}
+
+.obi-vertical-sub {
+  writing-mode: vertical-rl;
+  font-family: var(--obi-font-serif);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.22em;
+  color: rgba(244, 241, 234, 0.88);
+  margin: 0;
+}
+
+.obi-vertical-meta {
+  writing-mode: vertical-rl;
+  font-family: var(--obi-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: rgba(244, 241, 234, 0.62);
+  margin: 0;
+}
+
+.obi-reg-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 6px;
+  opacity: 0.7;
+}
+
+.obi-spine-seal-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.2);
+}
+
+.obi-spine-kpi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.obi-spine-plays {
+  font-family: var(--obi-font-mono);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.obi-spine-plays small {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(244, 241, 234, 0.78);
+  margin-left: 4px;
+}
+
+.obi-spine-hrs {
+  font-family: var(--obi-font-mono);
+  font-size: 0.76rem;
+  color: rgba(244, 241, 234, 0.92);
+  letter-spacing: 0.04em;
+}
+
+.obi-spine-counts {
+  font-family: var(--obi-font-mono);
+  font-size: 0.63rem;
+  color: rgba(244, 241, 234, 0.66);
+  letter-spacing: 0.04em;
+}
+
+/* Spine Chapter Navigation */
+.obi-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.obi-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  min-height: 32px;
+  border: none;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+  background: transparent;
+  color: rgba(244, 241, 234, 0.82);
+  text-align: left;
+  font-size: 0.8rem;
+  transition: background-color 140ms ease, color 140ms ease;
+  border-radius: 2px;
+}
+
+.obi-nav-btn:hover {
+  background: rgba(244, 241, 234, 0.11);
+  color: #ffffff;
+}
+
+.obi-nav-btn[data-active='true'] {
+  background: rgba(244, 241, 234, 0.14);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.obi-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.obi-nav-num {
+  font-family: var(--obi-font-mono);
+  font-size: 0.7rem;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.obi-nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--obi-vermilion);
+  box-shadow: 0 0 0 2px rgba(244, 241, 234, 0.25);
+  flex-shrink: 0;
+}
+
+/* Spine Controls: Edition Switcher & Audio */
+.obi-spine-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 241, 234, 0.2);
+}
+
+.obi-control-label {
+  font-family: var(--obi-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: rgba(244, 241, 234, 0.68);
+  text-transform: uppercase;
+}
+
+.obi-world-pills {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.obi-world-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  min-height: 32px;
+  border-radius: 2px;
+  border: 1px solid rgba(244, 241, 234, 0.24);
+  background: rgba(16, 39, 125, 0.4);
+  color: rgba(244, 241, 234, 0.88);
+  font-size: 0.74rem;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.obi-world-pill:hover {
+  background: rgba(244, 241, 234, 0.14);
+  border-color: rgba(244, 241, 234, 0.52);
+}
+
+.obi-world-pill[data-active='true'] {
+  background: #f4f1ea;
+  color: var(--obi-cobalt-deep);
+  border-color: #f4f1ea;
+  font-weight: 700;
+}
+
+.obi-sound-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  min-height: 36px;
+  border-radius: 2px;
+  border: 1px solid rgba(244, 241, 234, 0.34);
+  background: rgba(244, 241, 234, 0.08);
+  color: #f4f1ea;
+  font-size: 0.75rem;
+  transition: background-color 140ms ease;
+}
+
+.obi-sound-toggle[data-active='true'] {
+  background: var(--obi-vermilion);
+  border-color: var(--obi-vermilion);
+  color: #ffffff;
+}
+
+.obi-sound-toggle:hover {
+  filter: brightness(1.08);
+}
+
+.obi-spine-barcode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(244, 241, 234, 0.2);
+}
+
+.obi-barcode-box {
+  background: #f8f6f0;
+  padding: 4px 5px 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.obi-barcode-meta {
+  font-family: var(--obi-font-mono);
+  font-size: 0.56rem;
+  line-height: 1.4;
+  color: rgba(244, 241, 234, 0.72);
+  letter-spacing: 0.04em;
+}
+
+/* ===========================
+   MOBILE TOP OBI & CHAPTER STRIP (<= 1023px)
+   =========================== */
+.obi-mobile-chrome {
+  display: none;
+}
+
+.obi-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 28, 0.54);
+  z-index: 60;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.obi-drawer-sheet {
+  width: min(332px, 88vw);
+  height: 100dvh;
+  background: linear-gradient(180deg, var(--obi-cobalt) 0%, var(--obi-cobalt-deep) 100%);
+  color: #f4f1ea;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  overflow-y: auto;
+  box-shadow: 12px 0 36px rgba(10, 14, 28, 0.4);
+}
+
+.obi-drawer-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  background: rgba(244, 241, 234, 0.08);
+  color: #ffffff;
+  border-radius: 2px;
+}
+
+/* ===========================
+   BOOKLET MAIN CANVAS
+   =========================== */
+.obi-main {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.obi-booklet {
+  width: 100%;
+  max-width: 1200px;
+  padding: 24px 40px 80px;
+  min-width: 0;
+}
+
+/* Editorial Masthead Rule */
+.obi-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 10px 0;
+  border-top: 2px solid var(--obi-ink);
+  border-bottom: 1px solid var(--obi-rule-strong);
+  margin-bottom: 28px;
+  font-family: var(--obi-font-mono);
+  font-size: 0.78rem;
+}
+
+.obi-masthead-left {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--obi-ink);
+}
+
+.obi-masthead-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  color: var(--obi-ink-muted);
+}
+
+.obi-server-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border: 1px solid var(--obi-vermilion);
+  color: var(--obi-vermilion);
+  background: var(--obi-vermilion-tint);
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* Chapter Section Framing */
+.obi-chapter {
+  scroll-margin-top: 28px;
+  padding-top: 48px;
+  margin-top: 48px;
+  border-top: 1px solid var(--obi-rule);
+}
+
+.obi-chapter--first {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.obi-chapter-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--obi-ink);
+  margin-bottom: 24px;
+}
+
+.obi-chapter-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.obi-chapter-num {
+  font-family: var(--obi-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--obi-cobalt);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.obi-chapter-heading {
+  margin: 0;
+  font-family: var(--obi-font-serif);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.22;
+  letter-spacing: 0.02em;
+  color: var(--obi-ink);
+}
+
+.obi-chapter-meta {
+  font-family: var(--obi-font-mono);
+  font-size: 0.75rem;
+  color: var(--obi-ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.obi-liner-lead {
+  margin: 0 0 22px;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--obi-ink-muted);
+  max-width: 74ch;
+}
+
+.obi-liner-lead strong {
+  color: var(--obi-ink);
+  font-weight: 700;
+}
+
+/* Folio Surface Cards */
+.obi-card {
+  background: var(--obi-paper-card);
+  border: 1px solid var(--obi-rule);
+  border-radius: 3px;
+  padding: 18px 20px;
+}
+
+.obi-card--cream {
+  background: var(--obi-paper-alt);
+}
+
+.obi-card--cobalt {
+  border-color: var(--obi-cobalt-border);
+  background: linear-gradient(180deg, rgba(24, 55, 168, 0.045), rgba(250, 248, 243, 0.9));
+}
+
+.obi-card--vermilion {
+  border-color: rgba(217, 56, 41, 0.45);
+  background: linear-gradient(180deg, rgba(217, 56, 41, 0.06), rgba(250, 248, 243, 0.96));
+}
+
+/* Tactile Buttons */
+.obi-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 3px;
+  border: 1px solid var(--obi-ink);
+  background: transparent;
+  color: var(--obi-ink);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+  text-decoration: none;
+}
+
+.obi-btn:hover {
+  background: var(--obi-ink);
+  color: var(--obi-paper);
+}
+
+.obi-btn:active {
+  transform: translateY(1px);
+}
+
+.obi-btn--vermilion {
+  background: var(--obi-vermilion);
+  border-color: var(--obi-vermilion);
+  color: #fffaf5;
+}
+
+.obi-btn--vermilion:hover {
+  background: #bd2d20;
+  border-color: #bd2d20;
+  color: #ffffff;
+}
+
+.obi-btn--cobalt {
+  background: var(--obi-cobalt);
+  border-color: var(--obi-cobalt);
+  color: #ffffff;
+}
+
+.obi-btn--cobalt:hover {
+  background: var(--obi-cobalt-deep);
+  border-color: var(--obi-cobalt-deep);
+}
+
+.obi-btn--sm {
+  min-height: 40px;
+  padding: 7px 13px;
+  font-size: 0.8rem;
+}
+
+.obi-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  border: 1px solid var(--obi-rule-strong);
+  background: var(--obi-paper-card);
+  color: var(--obi-ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+.obi-chip:hover {
+  border-color: var(--obi-cobalt);
+  color: var(--obi-cobalt);
+}
+
+.obi-chip[data-active='true'] {
+  background: var(--obi-cobalt);
+  border-color: var(--obi-cobalt);
+  color: #ffffff;
+}
+
+.obi-chip--vermilion[data-active='true'] {
+  background: var(--obi-vermilion);
+  border-color: var(--obi-vermilion);
+  color: #ffffff;
+}
+
+.obi-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  font-family: var(--obi-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.obi-tag--vermilion {
+  background: var(--obi-vermilion);
+  color: #ffffff;
+}
+
+.obi-tag--cobalt {
+  background: var(--obi-cobalt);
+  color: #ffffff;
+}
+
+.obi-tag--ink {
+  background: rgba(20, 22, 29, 0.08);
+  color: var(--obi-ink);
+}
+
+.obi-tag--warn {
+  background: rgba(180, 83, 9, 0.13);
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.34);
+}
+
+/* ===========================
+   CHAPTER 01: OVERVIEW & JEWEL CASE FAN
+   =========================== */
+.obi-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+.obi-hero-title {
+  margin: 0;
+  font-family: var(--obi-font-serif);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  color: var(--obi-ink);
+}
+
+.obi-hero-subline {
+  margin: 8px 0 18px;
+  font-family: var(--obi-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--obi-ink-muted);
+}
+
+.obi-top-artists-box {
+  border: 1px solid var(--obi-rule);
+  background: var(--obi-paper-card);
+  border-radius: 3px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.obi-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--obi-ink);
+  font-family: var(--obi-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.obi-artist-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--obi-rule);
+  font-size: 0.88rem;
+}
+
+.obi-artist-mini-row:last-child {
+  border-bottom: none;
+}
+
+.obi-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* Physical CD Jewel Case Fan */
+.obi-jewel-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.obi-jewel-fan {
+  position: relative;
+  min-height: 336px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 12px;
+  padding: 20px 16px 18px;
+  background:
+    radial-gradient(circle at 70% 35%, rgba(24, 55, 168, 0.06), transparent 62%),
+    var(--obi-paper-alt);
+  border: 1px solid var(--obi-rule);
+  border-radius: 3px;
+}
+
+.obi-jewel-case {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid rgba(20, 22, 29, 0.34);
+  border-radius: 0;
+  background: #1a1d26;
+  overflow: hidden;
+  text-align: left;
+  box-shadow: 0 10px 22px rgba(20, 22, 29, 0.18);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 160ms ease;
+}
+
+.obi-jewel-case:nth-child(1) {
+  transform: rotate(-2.2deg);
+}
+.obi-jewel-case:nth-child(2) {
+  transform: rotate(1.6deg) translateY(4px);
+}
+.obi-jewel-case:nth-child(3) {
+  transform: rotate(-1.3deg);
+}
+.obi-jewel-case:nth-child(4) {
+  grid-column: 2 / span 2;
+  transform: rotate(-1.8deg) translateY(-4px);
+}
+.obi-jewel-case:nth-child(5) {
+  grid-column: 4 / span 2;
+  transform: rotate(2.1deg) translateY(-2px);
+}
+
+.obi-jewel-case::after {
+  /* Crisp acrylic jewel-case sheen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 52%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.obi-jewel-case::before {
+  /* Translucent CD jewel spine bar on left */
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(20, 22, 29, 0.48) 45%, rgba(255, 255, 255, 0.28));
+  border-right: 1px solid rgba(255, 255, 255, 0.34);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.obi-jewel-case:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 28px rgba(20, 22, 29, 0.24);
+  z-index: 5;
+}
+
+.obi-jewel-case[data-selected='true'] {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  border-color: var(--obi-cobalt);
+  box-shadow: 0 0 0 2px var(--obi-cobalt), 0 18px 32px rgba(24, 55, 168, 0.28);
+  z-index: 6;
+}
+
+.obi-jewel-cover-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  background: #1c2230;
+}
+
+.obi-jewel-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.obi-jewel-sticker {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(20, 22, 29, 0.88);
+  color: #ffffff;
+  border-top: 2px solid var(--obi-vermilion);
+  padding: 2px 6px;
+  font-family: var(--obi-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  z-index: 3;
+}
+
+.obi-jewel-caption {
+  padding: 7px 8px 8px 14px;
+  background: var(--obi-paper-card);
+  color: var(--obi-ink);
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.obi-jewel-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.obi-jewel-artist {
+  font-size: 0.66rem;
+  color: var(--obi-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.obi-jewel-spec {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--obi-cobalt-tint);
+  border: 1.5px solid var(--obi-cobalt-border);
+  border-radius: 2px;
+}
+
+/* Side A Tracklist & 5-Year Arc */
+.obi-overview-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.obi-tracklist-table {
+  border-top: 2px solid var(--obi-ink);
+  border-bottom: 1.5px solid var(--obi-ink);
+  background: var(--obi-paper-card);
+}
+
+.obi-tracklist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--obi-ink);
+  font-family: var(--obi-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.obi-track-row {
+  display: grid;
+  grid-template-columns: 30px 40px minmax(0, 1.2fr) minmax(0, 0.8fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--obi-rule);
+  font-size: 0.86rem;
+}
+
+.obi-track-row:last-child {
+  border-bottom: none;
+}
+
+.obi-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.obi-kpi-cell {
+  background: var(--obi-paper-card);
+  border: 1px solid var(--obi-rule);
+  border-top: 2px solid var(--obi-cobalt);
+  padding: 12px 14px;
+  border-radius: 2px;
+}
+
+.obi-kpi-value {
+  font-family: var(--obi-font-mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--obi-ink);
+  line-height: 1.2;
+}
+
+.obi-kpi-label {
+  font-size: 0.76rem;
+  color: var(--obi-ink-muted);
+  margin-top: 3px;
+}
+
+/* ===========================
+   CHAPTER 02: RIVALRY FOLIO
+   =========================== */
+.obi-rivalry-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  background: var(--obi-paper-card);
+  border: 1px solid var(--obi-rule);
+  border-top: 2px solid var(--obi-cobalt);
+  border-radius: 0;
+  margin-bottom: 16px;
+}
+
+.obi-rivalry-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.obi-rivalry-side--right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.obi-rivalry-num {
+  font-family: var(--obi-font-mono);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.obi-scrubber-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.obi-range {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--obi-cobalt);
+  cursor: pointer;
+}
+
+.obi-bookmark-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* ===========================
+   CHAPTER 03: CHRONICLE
+   =========================== */
+.obi-season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.obi-month-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  padding: 16px 14px 12px;
+  background: var(--obi-paper-card);
+  border: 1px solid var(--obi-rule);
+  border-radius: 3px;
+  margin-bottom: 18px;
+}
+
+.obi-month-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 6px 2px;
+  min-height: 152px;
+  justify-content: flex-end;
+  border-radius: 2px;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.obi-month-col:hover {
+  background: var(--obi-cobalt-tint);
+}
+
+.obi-month-col[data-active='true'] {
+  background: var(--obi-cobalt-tint);
+  border-color: var(--obi-cobalt);
+}
+
+.obi-month-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 20px;
+  background: var(--obi-paper-card);
+  border: 1.5px solid var(--obi-cobalt-border);
+  padding: 20px;
+  border-radius: 2px;
+}
+
+.obi-spotlight-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* ===========================
+   CHAPTER 04: DUAL CLOCK
+   =========================== */
+.obi-dual-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.obi-boundary-plate {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px 20px;
+  background: var(--obi-paper-card);
+  border: 1.5px solid var(--obi-cobalt);
+  border-radius: 3px;
+  margin-bottom: 22px;
+}
+
+.obi-boundary-divider {
+  border-right: 1px solid var(--obi-rule);
+  padding-right: 14px;
+}
+
+.obi-day-samples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.obi-artist-quickstrip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 2px 4px;
+  scrollbar-width: thin;
+}
+
+.obi-cutover-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+.obi-scroll-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===========================
+   CHAPTER 05: CIRCADIAN & 365 HEATMAP
+   =========================== */
+.obi-circadian-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.obi-hour-bars {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  align-items: end;
+  height: 156px;
+  padding: 14px 12px 8px;
+  background: var(--obi-paper-card);
+  border: 1px solid var(--obi-rule);
+  border-radius: 3px;
+}
+
+.obi-heatmap-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.obi-day-inspector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  background: var(--obi-paper-card);
+  border: 1.5px solid var(--obi-cobalt-border);
+  border-radius: 2px;
+}
+
+/* ===========================
+   CHAPTER 06: CONSTELLATION
+   =========================== */
+.obi-constellation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.obi-graph-canvas {
+  background: var(--obi-paper-card);
+  border: 1px solid var(--obi-rule);
+  border-radius: 3px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+/* ===========================
+   CHAPTER 07: RANKINGS
+   =========================== */
+.obi-rankings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.obi-tab-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.obi-search-input {
+  min-height: 44px;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid var(--obi-rule-strong);
+  background: var(--obi-paper-card);
+  border-radius: 3px;
+  font-size: 0.86rem;
+  min-width: 220px;
+}
+
+.obi-ranking-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--obi-ink);
+  border-bottom: 1.5px solid var(--obi-ink);
+  background: var(--obi-paper-card);
+}
+
+.obi-ranking-row {
+  display: grid;
+  grid-template-columns: 38px 46px minmax(0, 1.4fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--obi-rule);
+}
+
+.obi-ranking-row:last-child {
+  border-bottom: none;
+}
+
+.obi-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.obi-geo-similar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 18px;
+}
+
+/* ===========================
+   CHAPTER 08: POSTER & COLOPHON
+   =========================== */
+.obi-poster-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.obi-poster-stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: var(--obi-paper-alt);
+  border: 1px solid var(--obi-rule);
+  border-radius: 3px;
+}
+
+.obi-poster-frame {
+  width: 100%;
+  background: #f4f1ea;
+  border: 1px solid rgba(20, 22, 29, 0.25);
+  box-shadow: 0 20px 40px rgba(20, 22, 29, 0.18);
+  display: grid;
+  grid-template-columns: 20% minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.obi-poster-frame[data-format='mobile-9-16'] {
+  max-width: 316px;
+  aspect-ratio: 9 / 16;
+}
+
+.obi-poster-frame[data-format='print-3-4'] {
+  max-width: 380px;
+  aspect-ratio: 3 / 4;
+}
+
+.obi-final-colophon {
+  margin-top: 64px;
+  padding: 44px 24px 28px;
+  border-top: 2px solid var(--obi-ink);
+  text-align: center;
+}
+
+.obi-final-line {
+  margin: 0;
+  font-family: var(--obi-font-serif);
+  font-weight: 700;
+  font-size: clamp(1.22rem, 2.5vw, 1.7rem);
+  line-height: 1.7;
+  color: var(--obi-ink);
+  letter-spacing: 0.04em;
+}
+
+.obi-final-line--vermilion {
+  color: var(--obi-vermilion);
+}
+
+/* ===========================
+   MOBILE & TABLET ADAPTATION (<= 1023px)
+   =========================== */
+@media (max-width: 1023px) {
+  .obi-shell {
+    display: block;
+  }
+
+  .obi-spine {
+    display: none;
+  }
+
+  .obi-mobile-chrome {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    width: 100%;
+  }
+
+  .obi-mobile-topbar {
+    height: 56px;
+    background: linear-gradient(90deg, var(--obi-cobalt) 0%, var(--obi-cobalt-deep) 100%);
+    color: #f4f1ea;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .obi-mobile-top-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .obi-mobile-menu-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid rgba(244, 241, 234, 0.3);
+    background: rgba(244, 241, 234, 0.1);
+    color: #ffffff;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .obi-mobile-title-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .obi-mobile-cat {
+    font-family: var(--obi-font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: rgba(244, 241, 234, 0.78);
+  }
+
+  .obi-mobile-active-ch {
+    font-family: var(--obi-font-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .obi-mobile-top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .obi-mobile-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid rgba(244, 241, 234, 0.28);
+    background: rgba(244, 241, 234, 0.09);
+    color: #ffffff;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+
+  .obi-mobile-icon-btn[data-active='true'] {
+    background: var(--obi-vermilion);
+    border-color: var(--obi-vermilion);
+  }
+
+  .obi-mobile-chapter-strip {
+    background: rgba(244, 241, 234, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--obi-rule-strong);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .obi-mobile-chapter-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .obi-mobile-ch-pill {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--obi-rule);
+    background: var(--obi-paper-card);
+    color: var(--obi-ink);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .obi-mobile-edition-select {
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid rgba(244, 241, 234, 0.34);
+    background: rgba(16, 39, 125, 0.55);
+    color: #ffffff;
+    border-radius: 3px;
+    font-family: var(--obi-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  .obi-mobile-edition-select option {
+    background: #10277d;
+    color: #ffffff;
+  }
+
+  .obi-mobile-ch-pill[data-active='true'] {
+    background: var(--obi-cobalt);
+    border-color: var(--obi-cobalt);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .obi-booklet {
+    padding: 12px 16px calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .obi-chapter {
+    scroll-margin-top: 112px;
+    padding-top: 32px;
+    margin-top: 32px;
+  }
+
+  .obi-chapter:first-child {
+    padding-top: 6px;
+    margin-top: 0;
+  }
+
+  .obi-box-head {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .obi-hero-grid,
+  .obi-overview-lower,
+  .obi-month-sheet,
+  .obi-dual-compare,
+  .obi-cutover-grid,
+  .obi-day-inspector,
+  .obi-constellation-layout,
+  .obi-geo-similar-grid,
+  .obi-poster-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .obi-boundary-plate {
+    grid-template-columns: 1fr;
+  }
+
+  .obi-boundary-divider {
+    border-right: none;
+    border-bottom: 1px solid var(--obi-rule);
+    padding-right: 0;
+    padding-bottom: 12px;
+  }
+
+  .obi-day-samples-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .obi-season-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obi-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .obi-milestone-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .obi-spotlight-3 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile horizontal swipe carousel for physical CD jewel cases */
+  .obi-jewel-fan {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 12px;
+    min-height: 0;
+  }
+
+  .obi-jewel-case {
+    flex: 0 0 166px;
+    scroll-snap-align: start;
+    grid-column: auto !important;
+    transform: none !important;
+  }
+
+  .obi-jewel-case[data-selected='true'] {
+    transform: translateY(-2px) !important;
+  }
+
+  .obi-rivalry-score {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .obi-rivalry-side--right {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .obi-month-bars {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+
+  .obi-month-col {
+    min-height: 112px;
+  }
+
+  .obi-track-row {
+    grid-template-columns: 24px 36px minmax(0, 1fr) auto;
+  }
+
+  .obi-track-artist-col {
+    display: none;
+  }
+
+  .obi-ranking-row {
+    grid-template-columns: 30px 42px minmax(0, 1fr) auto;
+  }
+
+  .obi-ranking-spark-col {
+    display: none;
+  }
+
+  .obi-search-input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .obi-season-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .obi-hour-bars {
+    gap: 2px;
+    padding: 10px 6px 6px;
+  }
+
+  .obi-jewel-spec {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 10px;
+  }
+}

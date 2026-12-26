@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "seedReference": "seed:2f45dd740e7e7e44",
+  "mode": "experience",
+  "editions": {
+    "obi": {
+      "label": "03 初回限定盤 · CD Obi & Liner-Note Sleeve",
+      "route": "#/obi",
+      "colors": {
+        "paper": "#F4F1EA",
+        "paperAlt": "#ECE7DC",
+        "paperCard": "#FAF8F3",
+        "cobalt": "#1837A8",
+        "cobaltDeep": "#10277D",
+        "vermilion": "#B9261C",
+        "ink": "#14161D",
+        "inkMuted": "#57544C"
+      },
+      "fonts": {
+        "display": "Shippori Mincho, Noto Serif SC, serif",
+        "body": "Zen Kaku Gothic New, Noto Sans SC, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      }
+    },
+    "suminagashi": {
+      "label": "05 墨流し流体声景池 · Suminagashi Ink Basin",
+      "catalogId": "medium-native-fluid-ink-basin",
+      "route": "#/suminagashi",
+      "colors": {
+        "paper": "#F2F4F7",
+        "silk": "#FAFBFD",
+        "indigo": "#0A1A33",
+        "iron": "#1E3554",
+        "cerulean": "#3A5778",
+        "silver": "#64778F",
+        "cinnabar": "#B83B3B"
+      },
+      "fonts": {
+        "display": "Zen Old Mincho, Noto Serif SC, serif",
+        "body": "Noto Sans SC, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      }
+    },
+    "stage": {
+      "label": "06 商业流媒体年度报告范式 · Streaming Wrapped Stage",
+      "route": "#/stage",
+      "colors": {
+        "bg": "#0B0E18",
+        "surface": "#121728",
+        "ink": "#F7F8FA",
+        "muted": "#A9B4CC",
+        "sapphire": "#5B6CFF",
+        "rose": "#FF4D7D",
+        "emerald": "#2DD4BF"
+      },
+      "fonts": {
+        "display": "Sora, Noto Sans SC, sans-serif",
+        "body": "Noto Sans SC, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      }
+    }
+  },
+  "breakpoints": {
+    "mobile": "390px",
+    "tablet": "1023px",
+    "desktop": "1440px"
+  },
+  "provenance": {
+    "coversDirectory": "public/covers",
+    "coverCount": 64,
+    "coverOrigin": "Cover Art Archive (coverartarchive.org) via verified MusicBrainz release/release-group MBIDs recorded in public/covers/manifest.json"
+  }
+}

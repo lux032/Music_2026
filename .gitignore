@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tsconfig.tsbuildinfo
+**/__pycache__/
+*.pyc
+data/raw/
+data/covers/
+data/wrapped_2026.json
+showcase/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/reference/
+.impeccable/hook.cache.json
+.impeccable/config.local.json

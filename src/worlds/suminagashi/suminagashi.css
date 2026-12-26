@@ -1,0 +1,1550 @@
+/* ==========================================================================
+   Edition 05: 墨流し流体声景池 · Suminagashi Ink Basin
+   Strictly scoped under .sumi-world — luminous Japanese washi paper,
+   deep sumi indigo, serene hairlines, and sparse cinnabar proof accents.
+   ========================================================================== */
+
+.sumi-world {
+  --sumi-paper: #f2f4f7;
+  --sumi-paper-deep: #e8ecf2;
+  --sumi-silk: #fafbfd;
+  --sumi-indigo: #0a1a33;
+  --sumi-iron: #1e3554;
+  --sumi-cerulean: #3a5778;
+  --sumi-silver: #64778f;
+  --sumi-hairline: rgba(10, 26, 51, 0.12);
+  --sumi-hairline-soft: rgba(10, 26, 51, 0.07);
+  --sumi-cinnabar: #b83b3b;
+  --sumi-cinnabar-soft: rgba(184, 59, 59, 0.1);
+
+  --sumi-serif: 'Zen Old Mincho', 'Noto Serif SC', 'Shippori Mincho', Georgia, serif;
+  --sumi-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sumi-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--sumi-paper);
+  background-image:
+    radial-gradient(circle at 82% 12%, rgba(58, 87, 120, 0.08), transparent 46%),
+    radial-gradient(circle at 14% 72%, rgba(10, 26, 51, 0.035), transparent 52%);
+  color: var(--sumi-indigo);
+  font-family: var(--sumi-sans);
+  line-height: 1.68;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle handmade washi grain overlay */
+.sumi-world::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+.sumi-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Desktop Left Hairline Rail (>= 1024px)
+   ========================================================================== */
+
+.sumi-rail {
+  width: 228px;
+  flex: 0 0 228px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  border-right: 1px solid var(--sumi-hairline);
+  background: rgba(242, 244, 247, 0.9);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 16px 18px;
+  overflow-y: auto;
+  z-index: 20;
+}
+
+.sumi-rail-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sumi-hairline-soft);
+}
+
+.sumi-crest-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--sumi-indigo);
+}
+
+.sumi-crest-code {
+  font-family: var(--sumi-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--sumi-iron);
+  font-weight: 500;
+}
+
+.sumi-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--sumi-hairline-soft);
+}
+
+.sumi-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sumi-iron);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.sumi-rail-link:hover {
+  background: rgba(10, 26, 51, 0.05);
+  color: var(--sumi-indigo);
+}
+
+.sumi-rail-link.is-active {
+  background: var(--sumi-indigo);
+  color: var(--sumi-silk);
+}
+
+.sumi-rail-link-num {
+  font-family: var(--sumi-mono);
+  font-size: 0.68rem;
+  opacity: 0.62;
+  margin-left: auto;
+}
+
+.sumi-rail-section {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--sumi-hairline-soft);
+}
+
+.sumi-rail-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--sumi-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
+  color: var(--sumi-silver);
+  margin-bottom: 8px;
+}
+
+.sumi-edition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sumi-edition-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  color: var(--sumi-iron);
+  font-size: 0.77rem;
+  transition: all 160ms ease;
+}
+
+.sumi-edition-btn:hover {
+  border-color: var(--sumi-cerulean);
+  color: var(--sumi-indigo);
+}
+
+.sumi-edition-btn.is-current {
+  background: var(--sumi-indigo);
+  border-color: var(--sumi-indigo);
+  color: var(--sumi-silk);
+  font-weight: 600;
+}
+
+.sumi-pigment-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sumi-pigment-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(250, 251, 253, 0.9);
+  box-shadow: 0 0 0 1px rgba(10, 26, 51, 0.22);
+  padding: 0;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  position: relative;
+}
+
+.sumi-pigment-dot:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 2px var(--sumi-indigo);
+}
+
+.sumi-pigment-dot.is-active {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px var(--sumi-indigo), 0 0 0 4px rgba(10, 26, 51, 0.14);
+}
+
+.sumi-pigment-caption {
+  margin-top: 7px;
+  font-size: 0.74rem;
+  color: var(--sumi-cerulean);
+  min-height: 1.2em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sumi-audio-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  color: var(--sumi-indigo);
+  font-size: 0.78rem;
+  transition: all 160ms ease;
+}
+
+.sumi-audio-btn.is-on {
+  background: rgba(10, 26, 51, 0.08);
+  border-color: var(--sumi-indigo);
+}
+
+.sumi-rail-telemetry {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sumi-rail-telemetry-title {
+  font-family: var(--sumi-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sumi-indigo);
+  letter-spacing: 0.03em;
+}
+
+.sumi-rail-telemetry-sub {
+  font-family: var(--sumi-mono);
+  font-size: 0.65rem;
+  color: var(--sumi-silver);
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   Mobile Top Bar, Basin Sheet & Floating Bottom Dock (<= 1023px)
+   ========================================================================== */
+
+.sumi-mobile-bar,
+.sumi-mobile-dock,
+.sumi-mobile-sheet-backdrop {
+  display: none;
+}
+
+/* ==========================================================================
+   Main Content Stream
+   ========================================================================== */
+
+.sumi-main {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.sumi-section {
+  position: relative;
+  padding: 64px clamp(20px, 4.2vw, 56px);
+  border-bottom: 1px solid var(--sumi-hairline);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.sumi-section-full {
+  max-width: none;
+  padding: 0;
+}
+
+.sumi-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+}
+
+.sumi-h2 {
+  margin: 0;
+  font-family: var(--sumi-serif);
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.015em;
+  color: var(--sumi-indigo);
+}
+
+.sumi-h3 {
+  margin: 0;
+  font-family: var(--sumi-serif);
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sumi-indigo);
+}
+
+.sumi-section-meta {
+  font-family: var(--sumi-mono);
+  font-size: 0.78rem;
+  color: var(--sumi-silver);
+  letter-spacing: 0.04em;
+}
+
+.sumi-lead {
+  margin: 0 0 24px;
+  max-width: 68ch;
+  font-size: 0.96rem;
+  color: var(--sumi-iron);
+  line-height: 1.78;
+}
+
+/* ==========================================================================
+   Chapter 1: Hero Luminous Washi Basin (#sumi-overview)
+   ========================================================================== */
+
+.sumi-hero-wrap {
+  position: relative;
+  border-bottom: 1px solid var(--sumi-hairline);
+  overflow: hidden;
+  background: var(--sumi-paper);
+}
+
+.sumi-basin-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sumi-basin-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.sumi-basin-canvas.is-touch-draw {
+  touch-action: none;
+}
+
+/* Serene fallback contour SVG gently breathing beneath/behind the canvas */
+.sumi-basin-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.52;
+}
+
+/* Soft washi paper readability veil protecting left reading zone & right telemetry column */
+.sumi-hero-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(242, 244, 247, 0.94) 0%,
+      rgba(242, 244, 247, 0.84) 38%,
+      rgba(242, 244, 247, 0.22) 60%,
+      rgba(242, 244, 247, 0.08) 80%,
+      rgba(242, 244, 247, 0.78) 94%,
+      rgba(242, 244, 247, 0.92) 100%
+    );
+}
+
+.sumi-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(32px, 5vw, 60px) clamp(20px, 4.2vw, 56px) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  pointer-events: none;
+}
+
+.sumi-hero-inner a,
+.sumi-hero-inner button,
+.sumi-hero-inner input,
+.sumi-hero-interactive {
+  pointer-events: auto;
+}
+
+.sumi-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  gap: 24px;
+  align-items: start;
+  min-height: clamp(360px, 50vh, 490px);
+}
+
+.sumi-hero-copy {
+  max-width: 580px;
+  padding-top: clamp(16px, 4vh, 44px);
+}
+
+.sumi-h1 {
+  margin: 0;
+  font-family: var(--sumi-serif);
+  font-size: clamp(2.55rem, 5.4vw, 4.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--sumi-indigo);
+}
+
+.sumi-hero-summary {
+  margin: 22px 0 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.04rem);
+  color: var(--sumi-iron);
+  line-height: 1.85;
+  max-width: 50ch;
+}
+
+.sumi-hero-summary strong {
+  color: var(--sumi-indigo);
+  font-weight: 600;
+}
+
+.sumi-hero-facts {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-family: var(--sumi-mono);
+  font-size: 0.77rem;
+  color: var(--sumi-cerulean);
+}
+
+.sumi-hero-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.sumi-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 9px;
+  border: 1px solid var(--sumi-indigo);
+  background: var(--sumi-indigo);
+  color: var(--sumi-silk);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.sumi-btn-primary:hover {
+  background: var(--sumi-iron);
+  transform: translateY(-1px);
+}
+
+.sumi-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9px;
+  border: 1px solid rgba(10, 26, 51, 0.24);
+  background: rgba(250, 251, 253, 0.78);
+  backdrop-filter: blur(8px);
+  color: var(--sumi-indigo);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.sumi-btn-ghost:hover {
+  border-color: var(--sumi-indigo);
+  background: var(--sumi-silk);
+}
+
+.sumi-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid var(--sumi-hairline);
+  background: rgba(250, 251, 253, 0.88);
+  color: var(--sumi-iron);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 160ms ease;
+}
+
+.sumi-btn-sm:hover {
+  border-color: var(--sumi-indigo);
+  color: var(--sumi-indigo);
+  background: var(--sumi-silk);
+}
+
+.sumi-btn-sm.is-active {
+  background: var(--sumi-indigo);
+  border-color: var(--sumi-indigo);
+  color: var(--sumi-silk);
+}
+
+.sumi-btn-sm.is-cinnabar {
+  background: var(--sumi-cinnabar);
+  border-color: var(--sumi-cinnabar);
+  color: #fff;
+}
+
+/* Water basin controls strip inside hero */
+.sumi-basin-bar {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--sumi-hairline);
+  background: rgba(250, 251, 253, 0.82);
+  backdrop-filter: blur(10px);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.sumi-basin-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--sumi-hairline);
+  margin: 0 2px;
+}
+
+.sumi-pigment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 10px 3px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  color: var(--sumi-iron);
+  font-size: 0.76rem;
+  transition: all 150ms ease;
+}
+
+.sumi-pigment-chip:hover {
+  border-color: var(--sumi-indigo);
+  color: var(--sumi-indigo);
+}
+
+.sumi-pigment-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Right-margin numeric telemetry column on hero (matching north-star) */
+.sumi-hero-margin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: clamp(20px, 10vh, 96px);
+  padding: 16px 14px;
+  border-radius: 12px;
+  background: rgba(242, 244, 247, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(10, 26, 51, 0.08);
+  text-align: right;
+  pointer-events: auto;
+}
+
+.sumi-margin-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.sumi-margin-val {
+  font-family: var(--sumi-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sumi-indigo);
+  letter-spacing: -0.01em;
+}
+
+.sumi-margin-key {
+  font-family: var(--sumi-mono);
+  font-size: 0.65rem;
+  color: var(--sumi-silver);
+  letter-spacing: 0.08em;
+}
+
+/* 4 Lower Chapter Anchor Cards (matching challenger-suminagashi.png bottom row) */
+.sumi-anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sumi-anchor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 158px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--sumi-hairline);
+  background: rgba(250, 251, 253, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--sumi-indigo);
+  text-align: left;
+  overflow: hidden;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.sumi-anchor-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(10, 26, 51, 0.28);
+  box-shadow: 0 12px 28px rgba(10, 26, 51, 0.07);
+}
+
+.sumi-anchor-card.is-dark {
+  background: linear-gradient(150deg, #0b1c36 0%, #152b4a 62%, #0a1a33 100%);
+  border-color: rgba(10, 26, 51, 0.9);
+  color: var(--sumi-silk);
+}
+
+.sumi-anchor-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.08;
+  transition: opacity 260ms ease, transform 420ms ease;
+  pointer-events: none;
+}
+
+.sumi-anchor-card:hover .sumi-anchor-card-bg {
+  opacity: 0.2;
+  transform: scale(1.04);
+}
+
+.sumi-anchor-card.is-dark .sumi-anchor-card-bg {
+  opacity: 0.24;
+}
+
+.sumi-anchor-card.is-dark:hover .sumi-anchor-card-bg {
+  opacity: 0.36;
+}
+
+.sumi-anchor-card-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.72) contrast(1.04);
+}
+
+.sumi-anchor-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sumi-anchor-title {
+  font-family: var(--sumi-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.sumi-anchor-sub {
+  font-size: 0.8rem;
+  color: var(--sumi-cerulean);
+  line-height: 1.5;
+}
+
+.sumi-anchor-card.is-dark .sumi-anchor-sub {
+  color: rgba(242, 244, 247, 0.78);
+}
+
+.sumi-anchor-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sumi-anchor-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid rgba(10, 26, 51, 0.16);
+  box-shadow: 0 4px 12px rgba(10, 26, 51, 0.12);
+}
+
+.sumi-anchor-card.is-dark .sumi-anchor-thumb {
+  border-color: rgba(250, 251, 253, 0.26);
+}
+
+/* 5-Year Depth Ripples Panel below anchor cards */
+.sumi-arc-panel {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px clamp(20px, 4.2vw, 56px) 52px;
+}
+
+/* ==========================================================================
+   Shared Surface Cards & Editorial Primitives
+   ========================================================================== */
+
+.sumi-card {
+  background: var(--sumi-silk);
+  border: 1px solid var(--sumi-hairline);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.sumi-card-subtle {
+  background: rgba(250, 251, 253, 0.65);
+  border: 1px solid var(--sumi-hairline);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.sumi-card-cinnabar {
+  background: linear-gradient(160deg, rgba(184, 59, 59, 0.045), rgba(250, 251, 253, 0.96) 52%);
+  border: 1px solid rgba(184, 59, 59, 0.42);
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.sumi-mono {
+  font-family: var(--sumi-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sumi-cinnabar-text {
+  color: var(--sumi-cinnabar);
+}
+
+.sumi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--sumi-hairline);
+  background: rgba(10, 26, 51, 0.04);
+  font-family: var(--sumi-mono);
+  font-size: 0.72rem;
+  color: var(--sumi-iron);
+  white-space: nowrap;
+}
+
+.sumi-badge-cinnabar {
+  border-color: rgba(184, 59, 59, 0.35);
+  background: var(--sumi-cinnabar-soft);
+  color: var(--sumi-cinnabar);
+}
+
+.sumi-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sumi-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sumi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ==========================================================================
+   Chapter 2: Rivalry Concentric Ink Rings (#sumi-rivalry)
+   ========================================================================== */
+
+.sumi-rivalry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.sumi-ring-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sumi-range {
+  width: 100%;
+  accent-color: var(--sumi-indigo);
+  height: 28px;
+  cursor: pointer;
+}
+
+.sumi-bookmarks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sumi-bookmark-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  text-align: left;
+  min-height: 44px;
+  transition: all 160ms ease;
+}
+
+.sumi-bookmark-btn:hover {
+  border-color: var(--sumi-indigo);
+}
+
+.sumi-bookmark-btn.is-active {
+  background: var(--sumi-indigo);
+  border-color: var(--sumi-indigo);
+  color: var(--sumi-silk);
+}
+
+.sumi-bookmark-btn.is-overtake.is-active {
+  background: var(--sumi-cinnabar);
+  border-color: var(--sumi-cinnabar);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Chapter 3: Chronicle 12 Months & 4 Seasons (#sumi-chronicle)
+   ========================================================================== */
+
+.sumi-month-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sumi-month-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  color: var(--sumi-iron);
+  transition: all 170ms ease;
+}
+
+.sumi-month-pill:hover {
+  border-color: var(--sumi-indigo);
+}
+
+.sumi-month-pill.is-active {
+  background: var(--sumi-indigo);
+  border-color: var(--sumi-indigo);
+  color: var(--sumi-silk);
+}
+
+.sumi-cover-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  min-width: 0;
+}
+
+.sumi-cover-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-paper-deep);
+}
+
+.sumi-cover-img-lg {
+  width: 82px;
+  height: 82px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-paper-deep);
+}
+
+/* ==========================================================================
+   Chapter 4: Dual Clock Twin Streams (#sumi-dual-clock)
+   ========================================================================== */
+
+.sumi-cutover-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+}
+
+.sumi-batch-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Chapter 5: Circadian Origami Calendar (#sumi-circadian)
+   ========================================================================== */
+
+.sumi-calendar-months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sumi-cal-month-box {
+  background: var(--sumi-silk);
+  border: 1px solid var(--sumi-hairline);
+  border-radius: 11px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.sumi-cal-month-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-family: var(--sumi-mono);
+  font-size: 0.72rem;
+  color: var(--sumi-iron);
+}
+
+.sumi-cal-weekhead,
+.sumi-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.sumi-cal-weekhead span {
+  text-align: center;
+  font-size: 0.6rem;
+  color: var(--sumi-silver);
+  padding-bottom: 2px;
+}
+
+.sumi-cal-cell {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  padding: 0;
+  position: relative;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.sumi-cal-cell:hover:not(:disabled) {
+  transform: scale(1.18);
+  z-index: 2;
+  border-color: var(--sumi-indigo);
+}
+
+.sumi-cal-cell.is-twin {
+  box-shadow: inset 0 0 0 1.5px rgba(250, 251, 253, 0.92), 0 0 0 1px var(--sumi-indigo);
+}
+
+.sumi-cal-cell.is-selected {
+  box-shadow: 0 0 0 2px var(--sumi-cinnabar);
+  z-index: 3;
+}
+
+.sumi-cal-cell.is-unobserved {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(10, 26, 51, 0.05),
+    rgba(10, 26, 51, 0.05) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  border: 1px dashed rgba(10, 26, 51, 0.16);
+  cursor: default;
+}
+
+.sumi-cal-cell.is-burst::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sumi-cinnabar);
+}
+
+/* ==========================================================================
+   Chapter 6: Constellation (#sumi-constellation)
+   ========================================================================== */
+
+.sumi-constellation-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Chapter 7: Rankings (#sumi-rankings)
+   ========================================================================== */
+
+.sumi-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sumi-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sumi-search-wrap {
+  position: relative;
+  min-width: 220px;
+  flex: 0 1 280px;
+}
+
+.sumi-search-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px 6px 34px;
+  border-radius: 9px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+  color: var(--sumi-indigo);
+  font-size: 0.85rem;
+}
+
+.sumi-search-input:focus {
+  outline: none;
+  border-color: var(--sumi-indigo);
+}
+
+.sumi-rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sumi-rank-row {
+  display: grid;
+  grid-template-columns: 36px 46px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-silk);
+}
+
+.sumi-rank-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--sumi-hairline);
+  background: var(--sumi-paper-deep);
+}
+
+/* ==========================================================================
+   Chapter 8: Scroll Poster Studio (#sumi-poster)
+   ========================================================================== */
+
+.sumi-poster-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sumi-poster-stage {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--sumi-hairline);
+  background:
+    radial-gradient(circle at 75% 18%, rgba(58, 87, 120, 0.1), transparent 55%),
+    var(--sumi-paper-deep);
+}
+
+.sumi-poster-sheet {
+  position: relative;
+  width: 100%;
+  background: #f5f7fa;
+  border: 1px solid rgba(10, 26, 51, 0.18);
+  box-shadow: 0 22px 46px rgba(10, 26, 51, 0.14);
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--sumi-indigo);
+  overflow: hidden;
+  transition: aspect-ratio 240ms ease, max-width 240ms ease;
+}
+
+.sumi-poster-sheet.is-9-16 {
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+}
+
+.sumi-poster-sheet.is-3-4 {
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
+}
+
+.sumi-coda-block {
+  margin-top: 56px;
+  padding: 44px 20px 24px;
+  border-top: 1px solid var(--sumi-hairline);
+  text-align: center;
+}
+
+.sumi-coda-line {
+  margin: 0;
+  font-family: var(--sumi-serif);
+  font-size: clamp(1.18rem, 2.3vw, 1.68rem);
+  font-weight: 500;
+  line-height: 1.95;
+  color: var(--sumi-indigo);
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (<= 1023px Tablet & Mobile 390x844)
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .sumi-anchor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sumi-calendar-months {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sumi-constellation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sumi-rail {
+    display: none;
+  }
+
+  .sumi-layout {
+    flex-direction: column;
+  }
+
+  .sumi-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 58px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--sumi-hairline);
+    background: rgba(242, 244, 247, 0.94);
+    backdrop-filter: blur(14px);
+    width: 100%;
+  }
+
+  .sumi-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    color: var(--sumi-indigo);
+    flex-shrink: 0;
+  }
+
+  .sumi-mobile-editions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--sumi-hairline);
+    background: var(--sumi-silk);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .sumi-mobile-ed-pill {
+    min-height: 40px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sumi-iron);
+    font-size: 0.7rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .sumi-mobile-ed-pill.is-current {
+    background: var(--sumi-indigo);
+    color: var(--sumi-silk);
+  }
+
+  .sumi-mobile-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--sumi-hairline);
+    background: var(--sumi-silk);
+    color: var(--sumi-indigo);
+    flex-shrink: 0;
+  }
+
+  .sumi-mobile-icon-btn.is-on {
+    background: var(--sumi-indigo);
+    border-color: var(--sumi-indigo);
+    color: var(--sumi-silk);
+  }
+
+  /* Floating bottom water-ink navigation dock */
+  .sumi-mobile-dock {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(242, 244, 247, 0.98) 70%, rgba(242, 244, 247, 0));
+    pointer-events: none;
+  }
+
+  .sumi-mobile-dock-track {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 5px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(10, 26, 51, 0.16);
+    background: rgba(250, 251, 253, 0.92);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 28px rgba(10, 26, 51, 0.12);
+  }
+
+  .sumi-mobile-dock-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sumi-dock-pill {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--sumi-iron);
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .sumi-dock-pill.is-active {
+    background: var(--sumi-indigo);
+    color: var(--sumi-silk);
+  }
+
+  /* Mobile Action Sheet Drawer */
+  .sumi-mobile-sheet-backdrop {
+    display: flex;
+    align-items: flex-end;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(10, 26, 51, 0.36);
+    backdrop-filter: blur(4px);
+  }
+
+  .sumi-mobile-sheet {
+    width: 100%;
+    max-height: 82dvh;
+    overflow-y: auto;
+    background: var(--sumi-paper);
+    border-top: 1px solid var(--sumi-hairline);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .sumi-main {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+
+  .sumi-hero-top {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .sumi-hero-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(242, 244, 247, 0.08) 0%,
+      rgba(242, 244, 247, 0.35) 26%,
+      rgba(242, 244, 247, 0.86) 62%,
+      rgba(242, 244, 247, 0.96) 100%
+    );
+  }
+
+  .sumi-hero-copy {
+    margin-top: 74px;
+    padding: 20px 18px;
+    border-radius: 16px;
+    background: rgba(242, 244, 247, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(10, 26, 51, 0.09);
+    box-shadow: 0 12px 28px rgba(10, 26, 51, 0.06);
+  }
+
+  .sumi-hero-margin {
+    margin-top: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--sumi-hairline);
+    text-align: left;
+  }
+
+  .sumi-margin-item {
+    align-items: flex-start;
+  }
+
+  .sumi-rivalry-grid,
+  .sumi-poster-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .sumi-section {
+    padding: 40px 16px;
+  }
+
+  .sumi-hero-inner {
+    padding: 22px 16px 26px;
+    gap: 22px;
+  }
+
+  .sumi-arc-panel {
+    padding: 26px 16px 36px;
+  }
+
+  .sumi-basin-layer {
+    height: 520px;
+    bottom: auto;
+  }
+
+  .sumi-hero-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(242, 244, 247, 0.44) 0%,
+      rgba(242, 244, 247, 0.78) 54%,
+      rgba(242, 244, 247, 0.98) 90%,
+      #f2f4f7 100%
+    );
+  }
+
+  .sumi-anchor-grid,
+  .sumi-grid-2,
+  .sumi-grid-3,
+  .sumi-batch-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-month-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sumi-calendar-months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sumi-cal-month-box {
+    padding: 8px 7px;
+  }
+
+  .sumi-bookmarks {
+    grid-template-columns: 1fr;
+  }
+
+  .sumi-btn-sm {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+
+  .sumi-pigment-chip {
+    min-height: 44px;
+  }
+
+  .sumi-rank-row {
+    grid-template-columns: 28px 42px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .sumi-rank-row-extra {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid var(--sumi-hairline-soft);
+  }
+
+  .sumi-search-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .sumi-mobile-ed-pill {
+    padding: 0 7px;
+    font-size: 0.68rem;
+  }
+
+  .sumi-h1 {
+    font-size: 2.25rem;
+  }
+
+  .sumi-poster-sheet {
+    padding: 18px 16px;
+  }
+}

@@ -1,0 +1,136 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: 'Zen Kaku Gothic New', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* World-themed browser surfaces (selection, scrollbar) */
+html[data-world='obi'] {
+  background: #f4f1ea;
+  color: #14161d;
+  color-scheme: light;
+}
+html[data-world='obi'] ::selection {
+  background: #1837a8;
+  color: #f4f1ea;
+}
+
+html[data-world='suminagashi'] {
+  background: #f2f4f7;
+  color: #0a1a33;
+  color-scheme: light;
+}
+html[data-world='suminagashi'] ::selection {
+  background: #0a1a33;
+  color: #f2f4f7;
+}
+
+html[data-world='stage'] {
+  background: #0b0e18;
+  color: #f7f8fa;
+  color-scheme: dark;
+}
+html[data-world='stage'] ::selection {
+  background: #5b6cff;
+  color: #ffffff;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-world='obi'] ::-webkit-scrollbar-track {
+  background: #eae4d6;
+}
+html[data-world='obi'] ::-webkit-scrollbar-thumb {
+  background: #1837a866;
+  border-radius: 4px;
+}
+html[data-world='suminagashi'] ::-webkit-scrollbar-track {
+  background: #e8edf3;
+}
+html[data-world='suminagashi'] ::-webkit-scrollbar-thumb {
+  background: #1e355455;
+  border-radius: 4px;
+}
+html[data-world='stage'] ::-webkit-scrollbar-track {
+  background: #0f1322;
+}
+html[data-world='stage'] ::-webkit-scrollbar-thumb {
+  background: #5b6cff66;
+  border-radius: 4px;
+}
